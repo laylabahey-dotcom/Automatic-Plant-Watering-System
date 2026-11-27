@@ -19,6 +19,7 @@
     - connector between arduino and 12VDC batteries ---acts as a switch between both
   <img width="1345" height="760" alt="image" src="https://github.com/user-attachments/assets/528f2701-a7a8-4d5d-9d29-fc262e58febd" />
   https://electra.store/products/relay-module-1-channel-12v-with-highlow-level-trigger-selector
+  
 ### Water Pump R385 12VDC
     - + 12VDC batteries connected to the relay with the 5v from the Arduino
   <img width="997" height="573" alt="image" src="https://github.com/user-attachments/assets/e8113fed-8b4c-4022-81b9-411e34f0736c" />
