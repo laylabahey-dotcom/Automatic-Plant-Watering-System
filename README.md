@@ -5,7 +5,7 @@ An Arduino-based automated irrigation system that monitors soil moisture levels 
 ---
 
 ## Simulation
-
+**[Simulation] https://app.mokxi.com/p/YwSUz1DFCLnqhGFx**
 Run and inspect the interactive circuit simulation on Mokxi:  
 
 
