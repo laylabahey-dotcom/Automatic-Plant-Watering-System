@@ -2,8 +2,11 @@
 #include "DHT.h"
 
 #include <Wire.h> //I2C commuication library for OLED
-#include <Adafruit_GFX.h>//core graphics library for drawing text/shapes on OLED
-#include <Adafruit_SSD1306.h>
+#include <U8g2lib.h>
+#include <SPI.h>
+
+// Low-RAM U8g2 driver for 6-pin SH1106 SPI OLED (CLK=7, MOSI=8, CS=NONE, DC=6, RESET=3)
+U8G2_SH1106_128X64_NONAME_1_4W_SW_SPI u8g2(U8G2_R0, 7, 8, U8X8_PIN_NONE, 6, 3);
 
 #define DHTPIN 2     // Digital pin connected to the DHT11 data pin
 #define DHTTYPE DHT11   // DHT 11
@@ -32,7 +35,7 @@ const int wetValue = 614; //wet value = 3 volt. 3/5 *1023 = 614
 
 const int ldrPin = 4;
 int ldrValue = 0;
-const int highLight = 750;
+
 
 const int servoPin = 9;
 Servo servo1;
@@ -40,8 +43,9 @@ int covered = 90;
 int servoAngle = 0;
 
   
-void servocontrol(int lightVal) {
-  if (lightVal >= highLight) {
+void servocontrol(int lightState) {
+  // Flip HIGH/LOW if your Dout module outputs LOW in bright light
+  if (lightState == LOW) {
     servoAngle = 90;
     Serial.println(F("Mini tent centered above plant due to bright light"));
   } else {
