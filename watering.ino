@@ -18,17 +18,16 @@ float soilHumidityPercentage = 0;
 int moisturePin = A0;
 float moistureVal = 0;
 
+const int dryValue = 205; //dry value = 1 volt. 1/5 *1023 = 205 
+const int wetValue = 614; //wet value = 3 volt. 3/5 *1023 = 614
+
 //relay
 int relayPin = 5;
 int wateringStatus = 0;
 
-
-const int dryValue = 205; //dry value = 1 volt. 1/5 *1023 = 205 
-const int wetValue = 614; //wet value = 3 volt. 3/5 *1023 = 614
-
+// servo + light
 const int ldrPin = 4;
 int ldrValue = 0;
-
 
 const int servoPin = 9;
 Servo servo1;
