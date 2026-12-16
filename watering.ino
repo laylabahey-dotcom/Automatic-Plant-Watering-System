@@ -10,25 +10,18 @@ U8G2_SH1106_128X64_NONAME_1_4W_SW_SPI u8g2(U8G2_R0, 7, 8, U8X8_PIN_NONE, 6, 3);
 
 #define DHTPIN 2     // Digital pin connected to the DHT11 data pin
 #define DHTTYPE DHT11   // DHT 11
-
-#define SCREEN_WIDTH 128
-#define SCREEN_HEIGHT 64
-#define OLED_RESET -1
-#define OLED_ADDR 0x3C
-
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET); //OLED display object
-
 DHT dht(DHTPIN, DHTTYPE);
 float temp = 0;
 
 //moisture
+float soilHumidityPercentage = 0;
 int moisturePin = A0;
 float moistureVal = 0;
 
+//relay
 int relayPin = 5;
 int wateringStatus = 0;
 
-float soilHumidityPercentage = 0;
 
 const int dryValue = 205; //dry value = 1 volt. 1/5 *1023 = 205 
 const int wetValue = 614; //wet value = 3 volt. 3/5 *1023 = 614
@@ -57,29 +50,35 @@ void servocontrol(int lightState) {
 }
 
 void oledDisplay() {
-  display.clearDisplay();
-  display.setTextSize(1);
-  display.setTextColor(SSD1306_WHITE);
-  display.setCursor(0, 0);
+  u8g2.firstPage();
+  do {
+    u8g2.setFont(u8g2_font_6x10_tf);
 
-  display.print(F("Soil: "));
-  display.print(soilHumidityPercentage, 1);
-  display.println(F("%"));
+    u8g2.setCursor(0, 12);
+    u8g2.print(F("Soil: "));
+    u8g2.print(soilHumidityPercentage, 1);
+    u8g2.print(F("%"));
 
-  display.print(F("Temp: "));
-  display.print(temp, 1);
-  display.println(F(" C"));
+    u8g2.setCursor(0, 26);
+    u8g2.print(F("Temp: "));
+    u8g2.print(temp, 1);
+    u8g2.print(F("C"));
 
-  display.print(F("LDR: "));
-  display.print(ldrValue);
-  display.print(F(" Tent: "));
-  display.print(servoAngle);
-  display.println(F(" deg"));
+    u8g2.setCursor(0, 40);
+    u8g2.print(F("LDR: "));
+    u8g2.print(ldrValue);
+    u8g2.print(F(" Tent: "));
+    u8g2.print(servoAngle);
+    u8g2.print(F("d"));
 
-  display.print(F("Pump Status: "));
-  display.println(wateringStatus == 1 ? F("ON") : F("OFF"));
-
-  display.display();
+    u8g2.setCursor(0, 54);
+    u8g2.print(F("Pump Status: "));
+    if (wateringStatus == 1) {
+      u8g2.print(F("ON"));
+    } else {
+      u8g2.print(F("OFF"));
+    }
+  } while (u8g2.nextPage());
 }
 
 void setup() {
