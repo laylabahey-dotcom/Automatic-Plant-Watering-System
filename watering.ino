@@ -86,19 +86,16 @@ void setup() {
   pinMode(ldrPin, INPUT);
   pinMode(relayPin, OUTPUT);
 
-  if (!display.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR)) { //initializes OLED and checks I2C response
-    Serial.println(F("SSD1306 allocation failed"));
-  }
-  else { //runs when OLED initializes properly
-    display.clearDisplay(); 
-    display.setTextSize(1);
-    display.setTextColor(SSD1306_WHITE); 
-    display.setCursor(0, 0); 
-    display.println("Plant System Ready"); 
-    display.display();
-    delay(2000);
-    display.clearDisplay();
-  }
+  u8g2.begin();
+
+  u8g2.firstPage();
+  do {
+      u8g2.setFont(u8g2_font_6x10_tf);
+      u8g2.setCursor(0, 12);
+      u8g2.print("Plant System Ready");
+  } while (u8g2.nextPage());
+
+  delay(2000);
   
   servo1.attach(servoPin);
   servo1.write(0);//moves servo1 to 0deg starting position
@@ -173,5 +170,3 @@ void loop() {
   delay(1000);
   
 }
-
-
